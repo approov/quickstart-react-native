@@ -48,8 +48,8 @@ const imgAssets = {
 
 // API configuration parameters
 const api = {
-  // the check endpoint should always work
-  checkUrl: `https://shapes.approov.io/v1/hello`,
+  // the hello endpoint always works
+  checkUrl: `https://shapes.approov.io/hello`,
 
   // COMMENT OUT IF USING APPROOV API PROTECTION
   fetchUrl: `https://shapes.approov.io/v1/shapes`,
@@ -67,12 +67,17 @@ const api = {
 // UNCOMMENT IF USING APPROOV
 /*const approovSetup = () => {
   // UNCOMMENT IF USING APPROOV SECRETS PROTECTION
-  //ApproovService.addSubstitutionHeader("api-key", "");
+  //ApproovService.addSubstitutionHeader("Api-Key", "");
 };*/
 
-// headers to be included in Shapes requests
+// the quickstart sends this header on every request, so the Shapes API can
+// count each step of the quickstart
+const QUICKSTART_ID = 'quickstart-react-native/shapes_fetch';
+
+// headers included in every request
 const headers = {
-  'api-key': api.key,
+  'Api-Key': api.key,
+  'X-Approov-Quickstart': QUICKSTART_ID,
 };
 
 // define App screen
@@ -84,17 +89,17 @@ const App = () => {
   const checkConnection = () => {
     setResult({shape: 'confused', status: 'fetching'});
     fetch(api.checkUrl, {
-      method: 'GET',
+      headers: headers,
     })
       .then(response => {
         if (!response.ok) {
           throw new Error(`Status ${response.status}`);
         }
-        return response.json();
+        return response.text();
       })
-      .then(data => {
+      .then(text => {
         console.log('Connection check passed');
-        setResult({shape: 'hello', status: data.text});
+        setResult({shape: 'hello', status: text});
       })
       .catch(error => {
         console.log(

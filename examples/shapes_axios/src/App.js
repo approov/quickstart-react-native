@@ -49,8 +49,8 @@ const imgAssets = {
 
 // API configuration parameters
 const api = {
-  // the check endpoint should always work
-  checkUrl: `https://shapes.approov.io/v1/hello`,
+  // the hello endpoint always works
+  checkUrl: `https://shapes.approov.io/hello`,
 
   // COMMENT OUT IF USING APPROOV API PROTECTION
   fetchUrl: `https://shapes.approov.io/v1/shapes`,
@@ -68,12 +68,17 @@ const api = {
 // UNCOMMENT IF USING APPROOV
 /*const approovSetup = () => {
   // UNCOMMENT IF USING APPROOV SECRETS PROTECTION
-  //ApproovService.addSubstitutionHeader("api-key", "");
+  //ApproovService.addSubstitutionHeader("Api-Key", "");
 };*/
 
-// headers to be included in requests
+// the quickstart sends this header on every request, so the Shapes API can
+// count each step of the quickstart
+const QUICKSTART_ID = 'quickstart-react-native/shapes_axios';
+
+// headers included in every request
 const headers = {
-  'api-key': api.key,
+  'Api-Key': api.key,
+  'X-Approov-Quickstart': QUICKSTART_ID,
 };
 
 // create an axios instance
@@ -98,9 +103,9 @@ const App = () => {
         }
         return response.data;
       })
-      .then(data => {
+      .then(text => {
         console.log('Connection check passed');
-        setResult({shape: 'hello', status: data.text});
+        setResult({shape: 'hello', status: text});
       })
       .catch(error => {
         console.log(

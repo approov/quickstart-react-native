@@ -50,14 +50,14 @@ const api = NativeModules.ApproovService
   ? {
       msg: 'Approov installed',
       version: 'Approov protected API (v3)',
-      checkUrl: `https://shapes.approov.io/v1/hello`,
+      checkUrl: `https://shapes.approov.io/hello`,
       fetchUrl: `https://shapes.approov.io/v3/shapes`,
       key: 'yXClypapWNHIifHUWmBIyPFAm',
     }
   : {
       msg: 'Approov not installed',
       version: 'initial API (v1)',
-      checkUrl: `https://shapes.approov.io/v1/hello`,
+      checkUrl: `https://shapes.approov.io/hello`,
       fetchUrl: `https://shapes.approov.io/v1/shapes`,
       key: 'yXClypapWNHIifHUWmBIyPFAm',
     };
@@ -77,9 +77,14 @@ if (NativeModules.ApproovService) {
   });  
 }
 
-// define the headers used for requests
+// the quickstart sends this header on every request, so the Shapes API can
+// count each step of the quickstart
+const QUICKSTART_ID = 'quickstart-react-native/shapes_demo';
+
+// headers included in every request
 const headers = {
-  'api-key': api.key,
+  'Api-Key': api.key,
+  'X-Approov-Quickstart': QUICKSTART_ID,
 };
 
 // define App screen
@@ -98,11 +103,11 @@ const App = () => {
         if (!response.ok) {
           throw new Error(`Status ${response.status}`);
         }
-        return response.json();
+        return response.text();
       })
-      .then(data => {
+      .then(text => {
         console.log('Connection check passed');
-        setResult({shape: 'hello', status: data.text});
+        setResult({shape: 'hello', status: text});
       })
       .catch(error => {
         console.log(

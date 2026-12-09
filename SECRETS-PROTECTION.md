@@ -30,7 +30,7 @@ If the secret is presented in an API header or query parameter, and you are able
 
 If the published code of your app currently uses `your-secret-value` then replace it with the value `your-secret-name`. This provides a placeholder value which can then be automatically substituted with the actual secret value at runtime, for validly attesting apps. The shipped app code will only contain the placeholder values.
 
-If the secret value needs to be provided on the header `your-header` then it is necessary to notify the `ApproovService` that the header is subject to substitution.You are recommended to make this call inside the `approovSetup` function called by the `ApproovProvider`, to ensure this is setup prior to Approov initialization:
+If the secret value needs to be provided on the header `your-header` then it is necessary to notify the `ApproovService` that the header is subject to substitution. Make this call inside the `approovSetup` function that `ApproovProvider` calls through `onInitialized`. Each successful initialization resets this setting, so set it after initialization:
 
 ```Javascript
 ApproovService.addSubstitutionHeader("your-header", "");
@@ -40,7 +40,7 @@ With this in place Approov should replace the `your-secret-name` with `your-secr
 
 You can see a [worked example](https://github.com/approov/quickstart-react-native/blob/main/SHAPES-EXAMPLE.md#shapes-app-with-secrets-protection) for the Shapes app.
 
-If the secret value is provided as a parameter in a URL query string with the name `your-param` then it is necessary to notify Approov that the query parameter is subject to substitution. You are recommended to make this call inside the `approovSetup` function called by the `ApproovProvider`, to ensure this is setup prior to Approov initialization:
+If the secret value is provided as a parameter in a URL query string with the name `your-param` then it is necessary to notify Approov that the query parameter is subject to substitution. Make this call inside the `approovSetup` function that `ApproovProvider` calls through `onInitialized`. Each successful initialization resets this setting, so set it after initialization:
 
 ```Javascript
 ApproovService.addSubstitutionQueryParam("your-param");
@@ -78,7 +78,7 @@ ApproovService.fetchSecureString("your-secret-name", null)
 ## HANDLING REJECTIONS
 If the app is not recognized as being valid by Approov then an exception is thrown on the network request and the API call is not completed. The secret value will never be communicated to the app in this case.
 
-If you wish to provide more specific information about the cause of the rejection then you must use the [precheck](#prechecking) capability that can provide more detailed information in the error returned to the failure function. You should consider adding the `precheck` call in any network request error handling in your app, as follows:
+To find out why, `ApproovService.getLastARC()` gives the [Attestation Response Code](https://approov.io/docs/latest/approov-usage-documentation/#attestation-response-code) of the last secure string or token fetch. Approov support can use it to find out why the app was rejected:
 
 ```Javascript
 fetch("your.domain/endpoint", {
@@ -89,23 +89,7 @@ fetch("your.domain/endpoint", {
     // successful network request
 })
 .catch(error => {
-    // error - try and determine if this is due to an Approov issue
-    ApproovService.precheck()
-    .then(() => {
-        // the precheck completed successfully so error seems unrelated to Approov
-    })
-    .catch(error => {
-        if (error.userInfo.type == "rejection")
-            // failure due to the attestation being rejected, see error.message,
-            // error.userInfo.rejectionARC and error.userInfo.rejectionReasons may be used
-            // to present information to the user (note error.userInfo.rejectionReasons is only
-            // available if the feature is enabled, otherwise it is always an empty string)
-        else if (error.userInfo.type == "network")
-            // failure due to a potentially temporary networking issue, allow for a user initiated retry,
-            // see error.message
-        else
-            // a more permanent error, see error.message
-    })
+    ApproovService.getLastARC().then(arc => console.log(`ARC: ${arc}`));
 });
 ```
 
@@ -178,37 +162,6 @@ In addition to secret values defined in the Approov cloud, it is also possible t
 
 App instance secure strings can be set and retrived using the [secret fetching code](#obtaining-the-secret-explicitly). You can define a new value for a given secret name by passing a value in the second parameter of `fetchSecureString`, rather than `null`. An empty string may be used to delete the secure string completely.
 
-### Prefetching
-If you wish to reduce the latency associated with substituting the first secret, then make this call inside the `approovSetup` function called by the `ApproovProvider`:
-
-```Javascript
-ApproovService.prefetch()
-```
-
-This initiates the process of fetching the secrets in the background as soon as Approov is initialized, so that they are available immediately when subsequently needed.
-
-The `prefetch` returns a promise showing if it could be completed or not. You may wish to call it at later points of app execution if you know an Approov protected API call will be made in the near future.
-
 ### Prechecking
-You may wish to do an early check in your app to present a warning to the user if it is not going to be able to access secrets because it fails the attestation process. Here is an example of calling the appropriate method:
+`precheck()` is deprecated in service layer 3.7.0 and does nothing. Use `getLastARC()`, as in [handling rejections](#handling-rejections).
 
-```Javascript
-ApproovService.precheck()
-.then(() => {
-    // the precheck completed okay
-})
-.catch(error => {
-    if (error.userInfo.type == "rejection")
-        // failure due to the attestation being rejected, see error.message, error.userInfo.rejectionARC
-        // and error.userInfo.rejectionReasons may be used to present information to the user (note
-        // error.userInfo.rejectionReasons is only available if the feature is enabled, otherwise it is
-        // always an empty string)
-    else if (error.userInfo.type == "network")
-        // failure due to a potentially temporary networking issue, allow for a user initiated retry,
-        // see error.message
-    else
-        // a more permanent error, see error.message
-});
-```
-
-> Note you should NEVER use this as the only form of protection in your app, this is simply to provide an early indication of failure to your users as a convenience. You must always also have secrets essential to the operation of your app, or access to backend API services, protected with Approov. This is because, although the Approov attestation itself is heavily secured, it may be possible for an attacker to bypass its result or prevent it being called at all. When the app is dependent on the secrets protected, it is not possible for them to be obtained at all without passing the attestation.

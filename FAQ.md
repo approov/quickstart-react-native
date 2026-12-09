@@ -29,7 +29,7 @@ These are some common issues or questions you may have about Approov integration
 
 ### Check that your development environment is properly set up
 
-Ensure that you have a recent version of `React Native` (>= 0.71) installed (see [installing react native](https://reactnative.dev/docs/environment-setup)). You also need `yarn` classic (1.x) (see [installing yarn](https://www.npmjs.com/package/yarn)). If you can build the default `react-native init` app, your React Native environment is likely set up properly.
+Ensure that you have a recent version of `React Native` (>= 0.76) installed (see [installing react native](https://reactnative.dev/docs/environment-setup)). You also need `yarn` classic (1.x) (see [installing yarn](https://www.npmjs.com/package/yarn)). If you can build the default `react-native init` app, your React Native environment is likely set up properly.
 
 For Android, you will also want access to `adb` for identifying device IDs and running `logcat` (see [Android Debug Bridge ](https://developer.android.com/studio/command-line/adb)). For iOS, you should also install `ios-deploy` to run on iOS devices (see [installing ios-deploy](https://github.com/ios-control/ios-deploy)).
 
@@ -136,11 +136,7 @@ ApproovService.setBindingHeader("Authorization");
 
 ### Prefetching an Approov token at app launch
 
-Approov will typically attest a running app instance every five minutes. Each attestation fetches a new Approov token and requires communication between the app instance and the Approov service. By default, the first Approov token fetch occurs at the first API call after launch. Alternatively, you may elect to prefetch an Approov token immediately after launch by making an explicit call to the `prefetch` method in your `approovSetup` function:
-
-```Javascript
-ApproovService.prefetch():
-```
+Approov will typically attest a running app instance every five minutes. Each attestation fetches a new Approov token and requires communication between the app instance and the Approov service. From service layer 3.7.0 the Approov SDK manages prefetching itself, and `prefetch()` is removed.
 
 ### Troubleshooting Approov rejections
 

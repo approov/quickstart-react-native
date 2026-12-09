@@ -20,46 +20,25 @@
  */
 
 import React from 'react';
-import {
-  Button,
-  Image,
-  SafeAreaView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
 import { NativeModules } from 'react-native';
-import { startRequest, useShapesRequests } from './shapes/requests';
-const { ApproovService } = NativeModules;
 
-const appTitle = 'Approov Shapes';
-const checkTitle = 'check';
-const fetchTitle = 'fetch';
-const imgAssets = {
-  logo: require('./assets/approov_largelogo.png'),
-  hello: require('./assets/hello.png'),
-  confused: require('./assets/confused.png'),
-  Rectangle: require('./assets/rectangle.png'),
-  Square: require('./assets/square.png'),
-  Triangle: require('./assets/triangle.png'),
-  Circle: require('./assets/circle.png'),
-};
+import ShapesScreen from './shapes/ShapesScreen';
 
-// determine which API to use
+// determine which API to use: the Approov protected one once the Approov
+// package is installed
 const api = NativeModules.ApproovService
   ? {
       msg: 'Approov installed',
       version: 'Approov protected API (v3)',
-      checkUrl: `https://shapes.approov.io/hello`,
-      fetchUrl: `https://shapes.approov.io/v3/shapes`,
+      helloUrl: 'https://shapes.approov.io/hello',
+      shapesUrl: 'https://shapes.approov.io/v3/shapes',
       key: 'yXClypapWNHIifHUWmBIyPFAm',
     }
   : {
       msg: 'Approov not installed',
       version: 'initial API (v1)',
-      checkUrl: `https://shapes.approov.io/hello`,
-      fetchUrl: `https://shapes.approov.io/v1/shapes`,
+      helloUrl: 'https://shapes.approov.io/hello',
+      shapesUrl: 'https://shapes.approov.io/v1/shapes',
       key: 'yXClypapWNHIifHUWmBIyPFAm',
     };
 console.log(`${api.msg}, using ${api.version}`);
@@ -71,7 +50,7 @@ console.log(`${api.msg}, using ${api.version}`);
 if (NativeModules.ApproovService) {
   NativeModules.ApproovService.initialize('<enter-your-config-string-here>')
     .then(() => {
-      console.log(`Approov initialized`);
+      console.log('Approov initialized');
     })
     .catch(error => {
       console.log(`Approov initialization error: ${error.message}`);
@@ -88,7 +67,7 @@ const headers = {
   'X-Approov-Quickstart': QUICKSTART_ID,
 };
 
-// sends one GET request and reads the body whatever the status
+// sends one GET request with fetch and reads the body whatever the status
 const sendRequest = async (url, signal) => {
   const response = await fetch(url, { headers: headers, signal: signal });
   return {
@@ -99,119 +78,14 @@ const sendRequest = async (url, signal) => {
 };
 
 // define App screen
-const App = () => {
-  // one request at a time: the state lives in shapes/requests.js
-  const { busy, outcome } = useShapesRequests();
-
-  const checkConnection = () =>
-    startRequest('hello', api.checkUrl, sendRequest);
-  const fetchShape = () => startRequest('shape', api.fetchUrl, sendRequest);
-
-  let result = { shape: 'logo', status: '' };
-  if (busy) {
-    result = { shape: 'confused', status: 'fetching' };
-  } else if (outcome) {
-    const shape =
-      outcome.graphic === 'hello'
-        ? 'hello'
-        : outcome.isShape && imgAssets[outcome.title]
-        ? outcome.title
-        : 'confused';
-    const status = [outcome.title, outcome.body, outcome.hint]
-      .filter(Boolean)
-      .join('\n');
-    result = { shape: shape, status: status };
-  }
-
-  // return the screen for rendering
-  return (
-    <>
-      <StatusBar barStyle="dark-content" />
-      <SafeAreaView style={styles.container}>
-        <View style={styles.titleBox}>
-          <Text style={styles.title}>{appTitle}</Text>
-        </View>
-        <View style={styles.shapeBox}>
-          <Image style={styles.shape} source={imgAssets[result.shape]} />
-        </View>
-        <View style={styles.statusBox}>
-          <Text style={styles.status}>{result.status}</Text>
-        </View>
-        <View style={styles.controlsBox}>
-          <View style={styles.buttonBar}>
-            <Button onPress={checkConnection} title={checkTitle} />
-            <Button onPress={fetchShape} title={fetchTitle} />
-          </View>
-        </View>
-        <View style={styles.apiBox}>
-          <Text style={styles.api}>{api.msg}</Text>
-        </View>
-      </SafeAreaView>
-    </>
-  );
-};
-
-// screen styles
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    flexDirection: 'column',
-    backgroundColor: 'white',
-    margin: 10,
-  },
-  titleBox: {
-    flex: 2,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 24,
-  },
-  shapeBox: {
-    flex: 8,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  shape: {
-    resizeMode: 'contain',
-    width: '80%',
-    height: '80%',
-  },
-  statusBox: {
-    flex: 4,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  status: {
-    width: '80%',
-    fontSize: 20,
-    textAlign: 'center',
-  },
-  controlsBox: {
-    flex: 2,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  buttonBar: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'space-around',
-  },
-  apiBox: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  api: {
-    fontSize: 16,
-    color: 'red',
-  },
-});
+const App = () => (
+  <ShapesScreen
+    title="Shapes"
+    subtitle="React Native · fetch"
+    helloUrl={api.helloUrl}
+    shapesUrl={api.shapesUrl}
+    send={sendRequest}
+  />
+);
 
 export default App;

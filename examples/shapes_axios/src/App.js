@@ -19,7 +19,7 @@
  * OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import React, {useState, useEffect} from 'react';
+import React from 'react';
 import {
   Button,
   Image,
@@ -30,6 +30,8 @@ import {
   View,
 } from 'react-native';
 import axios from 'axios';
+
+import { startRequest, useShapesRequests } from './shapes/requests';
 
 // UNCOMMENT IF USING APPROOV
 //import { ApproovProvider, ApproovService } from '@approov/approov-service-react-native';
@@ -81,60 +83,48 @@ const headers = {
   'X-Approov-Quickstart': QUICKSTART_ID,
 };
 
-// create an axios instance
+// create an axios instance that gives the body as text whatever the status
 const shapesService = axios.create({
-  baseURL: api.baseUrl,
   headers: headers,
+  responseType: 'text',
+  transformResponse: [data => data],
+  validateStatus: () => true,
 });
+
+// sends one GET request and reads the body whatever the status
+const sendRequest = async (url, signal) => {
+  const response = await shapesService.get(url, { signal: signal });
+  return {
+    status: response.status,
+    body: response.data,
+    requestId: response.headers['x-request-id'],
+  };
+};
 
 // define App screen
 const App = () => {
-  // define state
-  const [result, setResult] = useState({shape: 'logo', status: ''});
+  // one request at a time: the state lives in shapes/requests.js
+  const { busy, outcome } = useShapesRequests();
 
-  // define check connection handler
-  const checkConnection = () => {
-    setResult({shape: 'confused', status: 'fetching'});
-    shapesService
-      .get(api.checkUrl)
-      .then(response => {
-        if (response.status != 200) {
-          throw new Error(`Status ${response.status}: ${response.statusText}`);
-        }
-        return response.data;
-      })
-      .then(text => {
-        console.log('Connection check passed');
-        setResult({shape: 'hello', status: text});
-      })
-      .catch(error => {
-        console.log(
-          `Connection check failed: ${JSON.stringify(error, null, 2)}`,
-        );
-        setResult({shape: 'confused', status: error.message});
-      });
-  };
+  const checkConnection = () =>
+    startRequest('hello', api.checkUrl, sendRequest);
+  const fetchShape = () => startRequest('shape', api.fetchUrl, sendRequest);
 
-  // define fetch shape handler
-  const fetchShape = () => {
-    setResult({shape: 'confused', status: 'fetching'});
-    shapesService
-      .get(api.fetchUrl)
-      .then(response => {
-        if (response.status != 200) {
-          throw new Error(`Status ${response.status}: ${response.statusText}`);
-        }
-        return response.data;
-      })
-      .then(data => {
-        console.log(`Shape fetch: ${data.shape}`);
-        setResult({shape: data.shape, status: data.status});
-      })
-      .catch(error => {
-        console.log(`Shape fetch failed: ${JSON.stringify(error, null, 2)}`);
-        setResult({shape: 'confused', status: error.message});
-      });
-  };
+  let result = { shape: 'logo', status: '' };
+  if (busy) {
+    result = { shape: 'confused', status: 'fetching' };
+  } else if (outcome) {
+    const shape =
+      outcome.graphic === 'hello'
+        ? 'hello'
+        : outcome.isShape && imgAssets[outcome.title]
+        ? outcome.title
+        : 'confused';
+    const status = [outcome.title, outcome.body, outcome.hint]
+      .filter(Boolean)
+      .join('\n');
+    result = { shape: shape, status: status };
+  }
 
   const mainView = (
     <SafeAreaView style={styles.container}>

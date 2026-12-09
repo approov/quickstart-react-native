@@ -24,7 +24,7 @@
 // Approov-related specs
 const specs = {
   reactNative: {
-    minVersion: '0.71',
+    minVersion: '0.76',
   },
   android: {
     minSdk: '21',

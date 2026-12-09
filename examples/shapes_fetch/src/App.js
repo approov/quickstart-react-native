@@ -37,6 +37,9 @@ const api = {
   // UNCOMMENT IF USING APPROOV API PROTECTION
   //shapesUrl: 'https://shapes.approov.io/v3/shapes',
 
+  // UNCOMMENT IF USING APPROOV MESSAGE SIGNING
+  //shapesUrl: 'https://shapes.approov.io/v5/shapes',
+
   // COMMENT OUT IF USING APPROOV SECRETS PROTECTION
   key: 'yXClypapWNHIifHUWmBIyPFAm',
 
@@ -45,9 +48,13 @@ const api = {
 };
 
 // UNCOMMENT IF USING APPROOV
+// runs after each successful Approov initialization, which resets these settings
 /*const approovSetup = () => {
   // UNCOMMENT IF USING APPROOV SECRETS PROTECTION
   //ApproovService.addSubstitutionHeader('Api-Key', '');
+
+  // UNCOMMENT IF USING APPROOV MESSAGE SIGNING
+  //ApproovService.setServiceMutatorType(ApproovService.MutatorPreset.PROCEED_IF_UNAVAILABLE);
 };*/
 
 // the quickstart sends this header on every request, so the Shapes API can
@@ -87,7 +94,7 @@ const App = () => {
 
   // UNCOMMENT IF USING APPROOV
   /*return (
-    <ApproovProvider config="<enter-your-config-string-here>" onInit={approovSetup}>
+    <ApproovProvider config="<enter-your-config-string-here>" onInitialized={approovSetup}>
       {mainView}
     </ApproovProvider>
   );*/

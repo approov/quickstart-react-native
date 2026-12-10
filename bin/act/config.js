@@ -27,12 +27,12 @@ const specs = {
     minVersion: '0.76',
   },
   android: {
-    minSdk: '21',
+    minSdk: '23',
     networkPermissions: ['android.permission.INTERNET', 'android.permission.ACCESS_NETWORK_STATE'],
     defaultVariant: 'debug',
   },
   ios: {
-    minDeployTarget: '13.4',
+    minDeployTarget: '12.0',
     defaultConfiguration: 'Debug',
   },
   reg: {

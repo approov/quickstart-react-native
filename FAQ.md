@@ -164,7 +164,7 @@ Your app will periodically make calls to teh Approov service before making your 
 
 ### Updating Android minimum SDK
 
-Approov requires an Android API minimum SDK of 21. Prior to React Native `0.64`, the minimum SDK was `16`, so it is likely this value needs to be updated when integrating Approov. To update the minimum SDK, open the top-level `build.gradle` file at `<project>/android/build.gradle`, and find and change the `minSdkVersion` value to `21`:
+The Approov SDK 3.7.0 needs an Android minimum SDK of 23 (Android 6.0). React Native 0.76 and later already use 24, so you are unlikely to need to change this value. To update the minimum SDK, open the top-level `build.gradle` file at `<project>/android/build.gradle`, and find and change the `minSdkVersion` value to `23` or later:
 
 ```groovy
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
@@ -172,7 +172,7 @@ Approov requires an Android API minimum SDK of 21. Prior to React Native `0.64`,
 buildscript {
     ext {
         buildToolsVersion = "29.0.3"
-        minSdkVersion = 21
+        minSdkVersion = 23
         compileSdkVersion = 29
         targetSdkVersion = 29
         ndkVersion = "20.1.5948944"
@@ -201,7 +201,7 @@ On Android, Approov requires both  `INTERNET` and `ACCESS_NETWORK_STATE` permiss
 
 These permissions are checked by the `@react-native-approov check` command.
 
-Note that the minimum SDK version you can use with the Approov package is 21 (Android 5.0). 
+Note that the minimum SDK version you can use with the Approov package is 23 (Android 6.0).
 
 Please [read this](https://approov.io/docs/latest/approov-usage-documentation/#targeting-android-11-and-above) section of the reference documentation if targeting Android 11 (API level 30) or above.
 
@@ -229,7 +229,7 @@ Note, it is strongly recommended that you test your Approov-integrated app on mu
 
 ### Changing your deployment target on iOS
 
-As of version `3.1.4` the React Native implementation require a minimum deployment target OS of `12.5`, so it is unlikely you need to change this value.
+The Approov service layer 3.7.0 needs a minimum deployment target of iOS `12.0`. React Native 0.76 and later already need iOS `15.1`, so it is unlikely you need to change this value.
 
 To set the deployment target, open the `iOS` project in xcode and go to the `General` settings for your app. In the `Deployment Info` section, you will see a checked `iPhone` tab with a deployment value next to it. Select the deployment value and change as needed.
 

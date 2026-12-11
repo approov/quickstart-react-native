@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="474" viewBox="0 0 900 474" role="img">
+<title>What the Approov React Native package does</title>
+<desc>Your code sends requests with fetch or axios, as before. React Native sends them through its native HTTP client: OkHttp on Android and URLSession on iOS. Once ApproovProvider has started Approov, the Approov service layer in that client adds the Approov token, fills in secure strings, signs the request if you turn it on, and checks the connection goes to the real API. The service layer uses the Approov SDK, which talks to the Approov cloud.</desc>
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#16161A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#0B7A53" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#C42B23" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#2F6BFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a-line_strong" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#8C887E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="1" y="1" width="898" height="472" rx="16" fill="#FAF9F6" stroke="#E4E1D8"/>
+<text x="32" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#16161A">What the Approov React Native package does</text>
+<text x="32" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#55555F">You keep your requests. You wrap your app in ApproovProvider, and it adds what Approov needs.</text>
+<rect x="32" y="186" width="200" height="64" rx="10" fill="#FFFFFF" stroke="#E4E1D8"/>
+<text x="132.0" y="214.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#16161A">Your code</text>
+<text x="132.0" y="233.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#55555F">fetch or axios, as before</text>
+<path d="M234 218 L262 218" fill="none" stroke="#16161A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-ink)"/>
+<rect x="266" y="96" width="404" height="346" rx="14" fill="none" stroke="#2F6BFF" stroke-dasharray="5 5"/>
+<text x="284" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" text-anchor="start" fill="#2F6BFF">React Native networking</text>
+<rect x="284" y="136" width="368" height="56" rx="10" fill="#FFFFFF" stroke="#E4E1D8"/>
+<text x="468.0" y="160.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#16161A">Native HTTP client</text>
+<text x="468.0" y="179.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#55555F">OkHttp on Android, URLSession on iOS</text>
+<rect x="284" y="204" width="368" height="140" rx="10" fill="#E8EFFF" stroke="#2F6BFF"/>
+<text x="300" y="230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#1B3FA0">Approov service layer</text>
+<text x="302" y="256" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#0B7A53">✓</text>
+<text x="322" y="256" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#16161A">adds the Approov-Token header</text>
+<text x="302" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#0B7A53">✓</text>
+<text x="322" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#16161A">fills in secure strings, if you set them up</text>
+<text x="302" y="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#0B7A53">✓</text>
+<text x="322" y="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#16161A">signs the request, if you turn it on</text>
+<text x="302" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" fill="#0B7A53">✓</text>
+<text x="322" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start" fill="#16161A">checks the connection goes to the real API</text>
+<path d="M468 349 L468 365" fill="none" stroke="#2F6BFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#a-blue)" marker-end="url(#a-blue)"/>
+<rect x="284" y="370" width="368" height="56" rx="10" fill="#FFFFFF" stroke="#E4E1D8"/>
+<text x="468.0" y="394.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#16161A">Approov SDK</text>
+<text x="468.0" y="413.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#55555F">talks to the Approov cloud</text>
+<path d="M672 270 L700 270" fill="none" stroke="#0B7A53" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-ok)"/>
+<rect x="704" y="240" width="164" height="60" rx="10" fill="#FFFFFF" stroke="#E4E1D8"/>
+<text x="786.0" y="266.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#16161A">Shapes API</text>
+<text x="786.0" y="285.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#55555F">or your API</text>
+</svg>

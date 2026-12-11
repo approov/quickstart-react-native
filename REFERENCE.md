@@ -1,8 +1,8 @@
 # Reference
-This provides a reference for all of the methods defined on `ApproovService`. These are available if you import:
+This provides a reference for the main methods defined on `ApproovService` in service layer 3.7.0. The service layer's own [REFERENCE](https://github.com/approov/approov-service-react-native/blob/3.7.0/REFERENCE.md) lists every method. These are available if you import:
 
 ```Javascript
-import { ApproovProvider, ApproovService } from '@approov/react-native-approov';
+import { ApproovProvider, ApproovService } from '@approov/approov-service-react-native';
 ```
 
 Many of the methods execute asynchronously and return a `Promise`. This is resolved to indicate success, or rejected with an `error` otherwise. The `error` is a map that provides:
@@ -23,17 +23,6 @@ ApproovService.initialize(config);
 
 This function returns a `Promise` that is resolved when the operation is completed. You should always make this call soon after your app is started. Other network requests may be delayed for a short period until this call is made.
 
-## SetProceedOnNetworkFail
-Indicates that the network interceptor should proceed anyway if it is not possible to obtain an Approov token due to a networking failure. If this is called then the backend API can receive calls without the expected Approov token header being added, or without header/query parameter substitutions being made. This should only ever be used if there is some particular reason, perhaps due to local network conditions, that you believe that traffic to the Approov cloud service will be particularly problematic.
-
-```Javascript
-ApproovService.setProceedOnNetworkFail();
-```
-
-Note that this should be used with *CAUTION* because it may allow a connection to be established before any dynamic pins have been received via Approov, thus potentially opening the channel to a MitM.
-
-You are recommended to make this call inside the `approovSetup` function called by the `ApproovProvider`, to ensure this is setup prior to Approov initialization.
-
 ## SetDevKey
 [Sets a development key](https://approov.io/docs/latest/approov-usage-documentation/#using-a-development-key) in order to force an app to be passed. This can be used if the app has to be resigned in a test environment and would thus fail attestation otherwise.
 
@@ -52,7 +41,7 @@ ApproovService.setSuppressLoggingUnknownURL();
 
 Note that this also suppresses logging generated for domains that match a criteria set with `addExclusionURLRegex`.
 
-You are recommended to make this call inside the `approovSetup` function called by the `ApproovProvider`, to ensure this is setup prior to Approov initialization.
+Make this call inside the `approovSetup` function that `ApproovProvider` calls through `onInitialized`. Each successful initialization resets this setting, so set it after initialization.
 
 ## SetTokenHeader
 Sets the header that the Approov token is added on, as well as an optional prefix String (such as "`Bearer `"). Pass in an empty string if you do not wish to have a prefix. By default the token is provided on `Approov-Token` with no prefix.
@@ -61,7 +50,7 @@ Sets the header that the Approov token is added on, as well as an optional prefi
 ApproovService.setTokenHeader(header, prefix);
 ```
 
-You are recommended to make this call inside the `approovSetup` function called by the `ApproovProvider`, to ensure this is setup prior to Approov initialization.
+Make this call inside the `approovSetup` function that `ApproovProvider` calls through `onInitialized`. Each successful initialization resets this setting, so set it after initialization.
 
 ## SetBindingHeader
 Sets a binding `header` that may be present on requests being made. This is for the [token binding](https://approov.io/docs/latest/approov-usage-documentation/#token-binding) feature. A header should be chosen whose value is unchanging for most requests (such as an Authorization header). If the `header` is present, then a hash of the `header` value is included in the issued Approov tokens to bind them to the value. This may then be verified by the backend API integration.
@@ -70,7 +59,7 @@ Sets a binding `header` that may be present on requests being made. This is for 
 ApproovService.setBindingHeader(header);
 ```
 
-You are recommended to make this call inside the `approovSetup` function called by the `ApproovProvider`, to ensure this is setup prior to Approov initialization.
+Make this call inside the `approovSetup` function that `ApproovProvider` calls through `onInitialized`. Each successful initialization resets this setting, so set it after initialization.
 
 ## AddSubstitutionHeader
 Adds the name of a `header` which should be subject to [secure strings](https://approov.io/docs/latest/approov-usage-documentation/#secure-strings) substitution. This means that if the `header` is present then the value will be used as a key to look up a secure string value which will be substituted into the `header` value instead. This allows easy migration to the use of secure strings. A `requiredPrefix` may be specified to deal with cases such as the use of "`Bearer `" prefixed before values in an authorization header. If this is not required then simply use an empty string.
@@ -79,7 +68,7 @@ Adds the name of a `header` which should be subject to [secure strings](https://
 ApproovService.addSubstitutionHeader(header, requiredPrefix);
 ```
 
-You are recommended to make this call inside the `approovSetup` function called by the `ApproovProvider`, to ensure this is setup prior to Approov initialization.
+Make this call inside the `approovSetup` function that `ApproovProvider` calls through `onInitialized`. Each successful initialization resets this setting, so set it after initialization.
 
 ## RemoveSubstitutionHeader
 Removes a `header` previously added using `AddSubstitutionHeader`.
@@ -95,7 +84,7 @@ Adds a `key` name for a query parameter that should be subject to [secure string
 ApproovService.addSubstitutionQueryParam(key);
 ```
 
-You are recommended to make this call inside the `approovSetup` function called by the `ApproovProvider`, to ensure this is setup prior to Approov initialization.
+Make this call inside the `approovSetup` function that `ApproovProvider` calls through `onInitialized`. Each successful initialization resets this setting, so set it after initialization.
 
 ## RemoveSubstitutionQueryParam
 Removes a query parameter `key` name previously added using `AddSubstitutionQueryParam`.
@@ -113,7 +102,7 @@ ApproovService.addExclusionURLRegex(urlRegex);
 
 Note that this facility must be used with *EXTREME CAUTION* due to the impact of dynamic pinning. Pinning may be applied to all domains added using Approov, and updates to the pins are received when an Approov fetch is performed. If you exclude some URLs on domains that are protected with Approov, then these will be protected with Approov pins but without a path to update the pins until a URL is used that is not excluded. Thus you are responsible for ensuring that there is always a possibility of calling a non-excluded URL, or you should make an explicit call to fetchToken if there are persistent pinning failures. Conversely, use of those option may allow a connection to be established before any dynamic pins have been received via Approov, thus potentially opening the channel to a MitM.
 
-You are recommended to make this call inside the `approovSetup` function called by the `ApproovProvider`, to ensure this is setup prior to Approov initialization.
+Make this call inside the `approovSetup` function that `ApproovProvider` calls through `onInitialized`. Each successful initialization resets this setting, so set it after initialization.
 
 ## RemoveExclusionURLRegex
 Removes an exclusion URL regular expression (`urlRegex`) previously added using `AddExclusionURLRegex`.
@@ -122,23 +111,26 @@ Removes an exclusion URL regular expression (`urlRegex`) previously added using 
 ApproovService.removeExclusionURLRegex(urlRegex);
 ```
 
-## Prefetch
-Performs a background fetch to lower the effective latency of a subsequent token fetch or secure string fetch by starting the operation earlier so the subsequent fetch may be able to use cached data.
-
-```Javascript
-ApproovService.prefetch();
-```
-
-If you make this call inside the `approovSetup` function called by the `ApproovProvider` then a prefetch will be performed as soon as Approov is initialized.
-
 ## Precheck
-Performs a precheck to determine if the app will pass attestation. This requires [secure strings](https://approov.io/docs/latest/approov-usage-documentation/#secure-strings) to be enabled for the account, although no strings need to be set up. This will likely require network access so may take some time to complete.
+`precheck()` is deprecated in service layer 3.7.0. It does nothing and resolves at once. Remove it from your app. To find out why a request was rejected, use `getLastARC()` below.
+
+## GetLastARC
+Gets the [Attestation Response Code](https://approov.io/docs/latest/approov-usage-documentation/#attestation-response-code) of the last token, secure string or custom JWT fetch. It does not fetch. It gives an empty string if there was no fetch since initialization, or if the last fetch had no ARC.
 
 ```Javascript
-ApproovService.precheck();
+ApproovService.getLastARC();
 ```
 
-This function returns a `Promise` that is resolved when the operation is completed. If is rejected if the `precheck` failed.
+This function returns a `Promise` providing the result.
+
+## SetServiceMutatorType
+Chooses which Approov failures let a request proceed, and turns message signing on. The Shapes example uses it for the `/v5/shapes` step. Make this call inside `approovSetup`, as initialization resets it.
+
+```Javascript
+ApproovService.setServiceMutatorType(ApproovService.MutatorPreset.PROCEED_IF_UNAVAILABLE);
+```
+
+See [message signing](https://github.com/approov/approov-service-react-native/blob/3.7.0/ADVANCED.md#message-signing) for the options.
 
 ## GetDeviceID
 Gets the [device ID](https://approov.io/docs/latest/approov-usage-documentation/#extracting-the-device-id) used by Approov to identify the particular device that the SDK is running on. Note that different Approov apps on the same device will return a different ID. Moreover, the ID may be changed by an uninstall and reinstall of the app.
@@ -168,6 +160,8 @@ ApproovService.fetchToken(url);
 This function returns a `Promise` providing the result.
 
 ## GetMessageSignature
+Deprecated in service layer 3.7.0: use `getAccountMessageSignature(message)`, which returns the same signature.
+
 Gets the [message signature](https://approov.io/docs/latest/approov-usage-documentation/#message-signing) for the given `message`. This uses an account specific message signing key that is transmitted to the SDK after a successful fetch if the facility is enabled for the account. Note that if the attestation failed then the signing key provided is actually random so that the signature will be incorrect. An Approov token should always be included in the message being signed and sent alongside this signature to prevent replay attacks.
 
 ```Javascript

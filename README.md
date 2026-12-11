@@ -4,11 +4,11 @@ This quickstart is written specifically for Android and iOS apps that are implem
 
 This page provides all the steps for integrating Approov into your app. Additionally, a step-by-step tutorial guide using our [Shapes App Example](https://github.com/approov/quickstart-react-native/blob/main/SHAPES-EXAMPLE.md) is also available.
 
-To follow this guide you should have received an onboarding email for a trial or paid Approov account and be using a version of ReactNative of 0.71 or above.
+To follow this guide you should have received an onboarding email for a trial or paid Approov account and be using React Native 0.76 or above.
 
 It is possible to use this with [Expo](https://expo.dev/), although not with [Expo Go](https://expo.dev/client) as native library modules are required.
 
-Note that the minimum OS requirement for iOS is 13.4 and for Android the minimum SDK version is 21 (Android 5.0). You cannot use Approov in apps that need to support OS versions older than this.
+The Approov service layer 3.7.0 needs iOS 12 or later. On Android the Approov SDK 3.7.0 needs API 23 (Android 6.0) or later. You cannot use Approov in apps that need to support OS versions older than this.
 
 ## CHECK INTEGRATION COMPATIBILITY
 
@@ -20,7 +20,7 @@ npx @approov/quickstart-react-native check
 
 > Note, although the `npx` command may ask to install the package it is not permanently added to your app.
 
-The output provides a checklist and reports any issues. Fix any errors reported, such as version updates or extra permissions. On Android, for example, the minimum SDK is 21, and the additional `ACCESS_NETWORK_STATE` permission is required. Please [read this](https://approov.io/docs/latest/approov-usage-documentation/#targeting-android-11-and-above) section of the reference documentation if targeting Android 11 (API level 30) or above.
+The output provides a checklist and reports any issues. Fix any errors reported, such as version updates or extra permissions. On Android, for example, the additional `ACCESS_NETWORK_STATE` permission is required. Please [read this](https://approov.io/docs/latest/approov-usage-documentation/#targeting-android-11-and-above) section of the reference documentation if targeting Android 11 (API level 30) or above.
 
 Once all issues are fixed, you should rerun your app to verify it is working as before. You are now ready to add Approov protection.
 
@@ -32,7 +32,7 @@ Add the Approov service layer to your existing App with the following command:
 npm install @approov/approov-service-react-native
 ```
 
-Note if you experience an error related to peer dependencies, then you can append the `--force` to install with your particular React Native version. The plugin supports version 0.75 or above.
+Note if you experience an error related to peer dependencies, then you can append the `--force` to install with your particular React Native version. The service layer supports React Native 0.76 or above. This quickstart was tested with service layer 3.7.0, which uses Approov SDK 3.7.0.
 
 If you are installing into an Expo project then use:
 
@@ -40,7 +40,13 @@ If you are installing into an Expo project then use:
 expo install @approov/approov-service-react-native
 ```
 
-For iOS you must also install [pod](https://cocoapods.org/) dependencies. Change the directory to `ios` and type:
+For iOS you must also install [pod](https://cocoapods.org/) dependencies. The Approov iOS SDK 3.7.0 is not on the CocoaPods trunk, so first add this line to your app target in `ios/Podfile`:
+
+```ruby
+pod 'approov-ios-sdk', :git => 'https://github.com/approov/approov-ios-sdk.git', :tag => '3.7.0'
+```
+
+Then change the directory to `ios` and type:
 
 ```
 pod install
@@ -58,7 +64,7 @@ import { ApproovProvider, ApproovService } from '@approov/approov-service-react-
 
 This defines an `ApproovProvider` component and the `ApproovService` which allows you to make certain calls to Approov from your application.
 
-You should define an initially empty function that is called just before Approov is initialized. You may wish to include certain `ApproovService` calls in this in the future:
+You should define an initially empty function that is called after each successful Approov initialization. Initialization resets settings such as substitution headers and the service mutator, so the `ApproovService` calls you add later go in this function:
 
 ```Javascript
 const approovSetup = () => {
@@ -79,7 +85,7 @@ This should be changed to the following:
 
 ```Javascript
 return (
-  <ApproovProvider config="<enter-your-config-string-here>" onInit={approovSetup}>
+  <ApproovProvider config="<enter-your-config-string-here>" onInitialized={approovSetup}>
     <View>
       <Button onPress={callAPI} title="Press Me!" />
     </View>
@@ -88,6 +94,8 @@ return (
 ```
 
 The `<enter-your-config-string-here>` is a custom string that configures your Approov account access. This will have been provided in your Approov onboarding email.
+
+A request sent before initialization completes goes out without an Approov token. `useApproov()` gives `approovReady`, which turns `true` once Approov is initialized, if your app needs to wait for it.
 
 ## CHECKING IT WORKS
 Once the initialization is called, it is possible for any network requests to have Approov tokens or secret substitutions made. Initially you won't have set which API domains to protect, so the requests will be unchanged. It will have called Approov though and made contact with the Approov cloud service. You will see `ApproovService` logging indicating `UNKNOWN_URL` (Android) or `unknown URL` (iOS).

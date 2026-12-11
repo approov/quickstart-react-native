@@ -67,7 +67,7 @@ ApproovService.setTokenHeader("Authorization", "Bearer ");
 
 The first parameter is the new header name and the second a prefix to be added to the Approov token. This is primarily for integrations where the Approov Token JWT might need to be prefixed with `Bearer` and passed in the `Authorization` header.
 
-You are recommended to make this call inside the `approovSetup` function called by the `ApproovProvider`, to ensure this is setup prior to Approov initialization.
+Make this call inside the `approovSetup` function that `ApproovProvider` calls through `onInitialized`. Each successful initialization resets this setting, so set it after initialization.
 
 ### Token Binding
 If want to use [Token Binding](https://approov.io/docs/latest/approov-usage-documentation/#token-binding) then set the header holding the value to be used for binding as follows:
@@ -78,46 +78,16 @@ ApproovService.setBindingHeader("Authorization");
 
 In this case it means that the value of `Authorization` holds the token value to be bound. This only needs to be called once. On subsequent requests the value of the specified header is read and its value set as the token binding value. Note that you should select a header whose value does not typically change from request to request, as each change requires a new Approov token to be fetched.
 
-You are recommended to make this call inside the `approovSetup` function called by the `ApproovProvider`, to ensure this is setup prior to Approov initialization.
+Make this call inside the `approovSetup` function that `ApproovProvider` calls through `onInitialized`. Each successful initialization resets this setting, so set it after initialization.
 
-### Prefetching
-If you wish to reduce the latency associated with fetching the first Approov token, then make this call inside the `approovSetup` function called by the `ApproovProvider`:
-
-```Javascript
-ApproovService.prefetch()
-```
-
-This initiates the process of fetching an Approov token in the background as soon as Approov is initialized, so that a cached token is available immediately when subsequently needed.
-
-The `prefetch` returns a promise showing if it could be completed or not. You may wish to call it at later points of app execution if you know an Approov protected API call will be made in the near future.
-
-Note that there is no point in performing a prefetch if you are using token binding and the binding value is changed.
-
-### Prechecking
-You may wish to do an early check in your app to present a warning to the user if it is not going to be able to obtain valid Approov tokens because it fails the attestation process. Here is an example of calling the appropriate method:
+### Getting the ARC of a rejection
+If the app fails attestation, its protected requests reach the API without a valid Approov token, or fail as a network error. `ApproovService.getLastARC()` gives the [Attestation Response Code](https://approov.io/docs/latest/approov-usage-documentation/#attestation-response-code) of the last token fetch. Approov support can use it to find out why:
 
 ```Javascript
-ApproovService.precheck()
-.then(() => {
-    // the precheck completed okay
-})
-.catch(error => {
-    if (error.userInfo.type == "rejection")
-        // failure due to the attestation being rejected, see error.message, error.userInfo.rejectionARC
-        // and error.userInfo.rejectionReasons may be used to present information to the user (note
-        // error.userInfo.rejectionReasons is only available if the feature is enabled, otherwise it is
-        // always an empty string)
-    else if (error.userInfo.type == "network")
-        // failure due to a potentially temporary networking issue, allow for a user initiated retry,
-        // see error.message
-    else
-        // a more permanent error, see error.message
-});
+ApproovService.getLastARC().then(arc => console.log(`ARC: ${arc}`));
 ```
 
-This performs the operation in the background, and then either the provided success or failure function will be called.
-
-> Note you should NEVER use this as the only form of protection in your app, this is simply to provide an early indication of failure to your users as a convenience. You must always also have APIs protected with Approov tokens that are essential to the operation of your app. This is because, although the Approov attestation itself is heavily secured, it may be possible for an attacker to bypass its result or prevent it being called at all.
+`precheck()` is deprecated in service layer 3.7.0 and does nothing.
 
 If you wish to provide more direct feedback with the [Rejection Reasons](https://approov.io/docs/latest/approov-usage-documentation/#rejection-reasons) feature use:
 

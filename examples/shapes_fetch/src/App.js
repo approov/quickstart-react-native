@@ -19,43 +19,26 @@
  * OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import React, {useState} from 'react';
-import {
-  Button,
-  Image,
-  SafeAreaView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import React from 'react';
+
+import ShapesScreen from './shapes/ShapesScreen';
 
 // UNCOMMENT IF USING APPROOV
 //import { ApproovProvider, ApproovService } from '@approov/approov-service-react-native';
 
-const appTitle = 'Approov Shapes';
-const checkTitle = 'check';
-const fetchTitle = 'fetch';
-const imgAssets = {
-  logo: require('./assets/approov_largelogo.png'),
-  hello: require('./assets/hello.png'),
-  confused: require('./assets/confused.png'),
-  Rectangle: require('./assets/rectangle.png'),
-  Square: require('./assets/square.png'),
-  Triangle: require('./assets/triangle.png'),
-  Circle: require('./assets/circle.png'),
-};
-
 // API configuration parameters
 const api = {
-  // the check endpoint should always work
-  checkUrl: `https://shapes.approov.io/v1/hello`,
+  // the hello endpoint always works
+  helloUrl: 'https://shapes.approov.io/hello',
 
   // COMMENT OUT IF USING APPROOV API PROTECTION
-  fetchUrl: `https://shapes.approov.io/v1/shapes`,
+  shapesUrl: 'https://shapes.approov.io/v1/shapes',
 
-  // UNCOMMENT OUT IF USING APPROOV API PROTECTION
-  //fetchUrl: `https://shapes.approov.io/v3/shapes`,
+  // UNCOMMENT IF USING APPROOV API PROTECTION
+  //shapesUrl: 'https://shapes.approov.io/v3/shapes',
+
+  // UNCOMMENT IF USING APPROOV MESSAGE SIGNING
+  //shapesUrl: 'https://shapes.approov.io/v5/shapes',
 
   // COMMENT OUT IF USING APPROOV SECRETS PROTECTION
   key: 'yXClypapWNHIifHUWmBIyPFAm',
@@ -65,159 +48,56 @@ const api = {
 };
 
 // UNCOMMENT IF USING APPROOV
+// runs after each successful Approov initialization, which resets these settings
 /*const approovSetup = () => {
   // UNCOMMENT IF USING APPROOV SECRETS PROTECTION
-  //ApproovService.addSubstitutionHeader("api-key", "");
+  //ApproovService.addSubstitutionHeader('Api-Key', '');
+
+  // UNCOMMENT IF USING APPROOV MESSAGE SIGNING
+  //ApproovService.setServiceMutatorType(ApproovService.MutatorPreset.PROCEED_IF_UNAVAILABLE);
 };*/
 
-// headers to be included in Shapes requests
+// the quickstart sends this header on every request, so the Shapes API can
+// count each step of the quickstart
+const QUICKSTART_ID = 'quickstart-react-native/shapes_fetch';
+
+// headers included in every request
 const headers = {
-  'api-key': api.key,
+  'Api-Key': api.key,
+  'X-Approov-Quickstart': QUICKSTART_ID,
+};
+
+// sends one GET request with fetch and reads the body whatever the status
+const sendRequest = async (url, signal) => {
+  const response = await fetch(url, { headers: headers, signal: signal });
+  return {
+    status: response.status,
+    body: await response.text(),
+    requestId: response.headers.get('X-Request-ID'),
+  };
 };
 
 // define App screen
 const App = () => {
-  // define state
-  const [result, setResult] = useState({shape: 'logo', status: ''});
-
-  // define check connection handler
-  const checkConnection = () => {
-    setResult({shape: 'confused', status: 'fetching'});
-    fetch(api.checkUrl, {
-      method: 'GET',
-    })
-      .then(response => {
-        if (!response.ok) {
-          throw new Error(`Status ${response.status}`);
-        }
-        return response.json();
-      })
-      .then(data => {
-        console.log('Connection check passed');
-        setResult({shape: 'hello', status: data.text});
-      })
-      .catch(error => {
-        console.log(
-          `Connection check failed: ${JSON.stringify(error, null, 2)}`,
-        );
-        setResult({shape: 'confused', status: error.message});
-      });
-  };
-
-  // define fetch shape handler
-  const fetchShape = () => {
-    setResult({shape: 'confused', status: 'fetching'});
-    fetch(api.fetchUrl, {
-      headers: headers,
-    })
-      .then(response => {
-        if (!response.ok) {
-          throw new Error(`Status ${response.status}`);
-        }
-        return response.json();
-      })
-      .then(data => {
-        console.log(`Shape fetch: ${data.shape}`);
-        setResult({shape: data.shape, status: data.status});
-      })
-      .catch(error => {
-        console.log(`Shape fetch failed: ${JSON.stringify(error, null, 2)}`);
-        setResult({shape: 'confused', status: error.message});
-      });
-  };
-
   const mainView = (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.titleBox}>
-        <Text style={styles.title}>{appTitle}</Text>
-      </View>
-      <View style={styles.shapeBox}>
-        <Image style={styles.shape} source={imgAssets[result.shape]} />
-      </View>
-      <View style={styles.statusBox}>
-        <Text style={styles.status}>{result.status}</Text>
-      </View>
-      <View style={styles.controlsBox}>
-        <View style={styles.buttonBar}>
-          <Button onPress={checkConnection} title={checkTitle} />
-          <Button onPress={fetchShape} title={fetchTitle} />
-        </View>
-      </View>
-    </SafeAreaView>
+    <ShapesScreen
+      title="Shapes"
+      subtitle="React Native · fetch"
+      helloUrl={api.helloUrl}
+      shapesUrl={api.shapesUrl}
+      send={sendRequest}
+    />
   );
 
   // COMMENT IF USING APPROOV
-  return (
-    <>
-      <StatusBar barStyle="dark-content" />
-      {mainView}
-    </>
-  );
+  return mainView;
 
   // UNCOMMENT IF USING APPROOV
   /*return (
-    <ApproovProvider config="<enter-your-config-string-here>" onInit={approovSetup}>
-      <StatusBar barStyle="dark-content" />
+    <ApproovProvider config="<enter-your-config-string-here>" onInitialized={approovSetup}>
       {mainView}
     </ApproovProvider>
   );*/
 };
-
-// screen styles
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    flexDirection: 'column',
-    backgroundColor: 'white',
-    margin: 10,
-  },
-  titleBox: {
-    flex: 2,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 24,
-  },
-  shapeBox: {
-    flex: 8,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  shape: {
-    resizeMode: 'contain',
-    width: '80%',
-    height: '80%',
-  },
-  statusBox: {
-    flex: 4,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  status: {
-    width: '80%',
-    fontSize: 20,
-    textAlign: 'center',
-  },
-  controlsBox: {
-    flex: 2,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  buttonBar: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    justifyContent: 'space-around',
-  },
-  api: {
-    fontSize: 16,
-    color: 'red',
-  },
-});
 
 export default App;

@@ -29,7 +29,7 @@ These are some common issues or questions you may have about Approov integration
 
 ### Check that your development environment is properly set up
 
-Ensure that you have a recent version of `React Native` (>= 0.71) installed (see [installing react native](https://reactnative.dev/docs/environment-setup)). You also need `yarn` classic (1.x) (see [installing yarn](https://www.npmjs.com/package/yarn)). If you can build the default `react-native init` app, your React Native environment is likely set up properly.
+Ensure that you have a recent version of `React Native` (>= 0.76) installed (see [installing react native](https://reactnative.dev/docs/environment-setup)). You also need `yarn` classic (1.x) (see [installing yarn](https://www.npmjs.com/package/yarn)). If you can build the default `react-native init` app, your React Native environment is likely set up properly.
 
 For Android, you will also want access to `adb` for identifying device IDs and running `logcat` (see [Android Debug Bridge ](https://developer.android.com/studio/command-line/adb)). For iOS, you should also install `ios-deploy` to run on iOS devices (see [installing ios-deploy](https://github.com/ios-control/ios-deploy)).
 
@@ -136,11 +136,7 @@ ApproovService.setBindingHeader("Authorization");
 
 ### Prefetching an Approov token at app launch
 
-Approov will typically attest a running app instance every five minutes. Each attestation fetches a new Approov token and requires communication between the app instance and the Approov service. By default, the first Approov token fetch occurs at the first API call after launch. Alternatively, you may elect to prefetch an Approov token immediately after launch by making an explicit call to the `prefetch` method in your `approovSetup` function:
-
-```Javascript
-ApproovService.prefetch():
-```
+Approov will typically attest a running app instance every five minutes. Each attestation fetches a new Approov token and requires communication between the app instance and the Approov service. From service layer 3.7.0 the Approov SDK manages prefetching itself, and `prefetch()` is removed.
 
 ### Troubleshooting Approov rejections
 
@@ -168,7 +164,7 @@ Your app will periodically make calls to teh Approov service before making your 
 
 ### Updating Android minimum SDK
 
-Approov requires an Android API minimum SDK of 21. Prior to React Native `0.64`, the minimum SDK was `16`, so it is likely this value needs to be updated when integrating Approov. To update the minimum SDK, open the top-level `build.gradle` file at `<project>/android/build.gradle`, and find and change the `minSdkVersion` value to `21`:
+The Approov SDK 3.7.0 needs an Android minimum SDK of 23 (Android 6.0). React Native 0.76 and later already use 24, so you are unlikely to need to change this value. To update the minimum SDK, open the top-level `build.gradle` file at `<project>/android/build.gradle`, and find and change the `minSdkVersion` value to `23` or later:
 
 ```groovy
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
@@ -176,7 +172,7 @@ Approov requires an Android API minimum SDK of 21. Prior to React Native `0.64`,
 buildscript {
     ext {
         buildToolsVersion = "29.0.3"
-        minSdkVersion = 21
+        minSdkVersion = 23
         compileSdkVersion = 29
         targetSdkVersion = 29
         ndkVersion = "20.1.5948944"
@@ -205,7 +201,7 @@ On Android, Approov requires both  `INTERNET` and `ACCESS_NETWORK_STATE` permiss
 
 These permissions are checked by the `@react-native-approov check` command.
 
-Note that the minimum SDK version you can use with the Approov package is 21 (Android 5.0). 
+Note that the minimum SDK version you can use with the Approov package is 23 (Android 6.0).
 
 Please [read this](https://approov.io/docs/latest/approov-usage-documentation/#targeting-android-11-and-above) section of the reference documentation if targeting Android 11 (API level 30) or above.
 
@@ -233,7 +229,7 @@ Note, it is strongly recommended that you test your Approov-integrated app on mu
 
 ### Changing your deployment target on iOS
 
-As of version `3.1.4` the React Native implementation require a minimum deployment target OS of `12.5`, so it is unlikely you need to change this value.
+The Approov service layer 3.7.0 needs a minimum deployment target of iOS `12.0`. React Native 0.76 and later already need iOS `15.1`, so it is unlikely you need to change this value.
 
 To set the deployment target, open the `iOS` project in xcode and go to the `General` settings for your app. In the `Deployment Info` section, you will see a checked `iPhone` tab with a deployment value next to it. Select the deployment value and change as needed.
 

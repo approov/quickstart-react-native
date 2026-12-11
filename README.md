@@ -175,7 +175,7 @@ In `src/App.js`, make the four `STEP 5` changes:
 1. Uncomment the import.
 2. Uncomment the `approovSetup` function: remove the `/*` and `*/` around it. Leave the lines inside it commented for now.
 3. Comment out `return mainView;`.
-4. Uncomment the `ApproovProvider` block under it. Replace `<enter-your-config-string-here>` with your config string.
+4. Uncomment the `ApproovProvider` block under it: remove the `/*` and `*/` around it. Replace `<enter-your-config-string-here>` with your config string.
 
 ```jsx
 import { ApproovProvider, ApproovService } from '@approov/approov-service-react-native';

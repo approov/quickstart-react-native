@@ -17,7 +17,8 @@ end
 target 'shapes_axios' do
   config = use_native_modules!
 
-  # UNCOMMENT IF USING APPROOV: the Approov iOS SDK 3.7.0 is not on the CocoaPods trunk
+  # *** STEP 2: UNCOMMENT THE LINE BELOW TO ADD THE APPROOV iOS SDK ***
+  # The Approov iOS SDK 3.7.0 is not on the CocoaPods trunk, so the pod comes from GitHub.
   # pod 'approov-ios-sdk', :git => 'https://github.com/approov/approov-ios-sdk.git', :tag => '3.7.0'
 
   use_react_native!(

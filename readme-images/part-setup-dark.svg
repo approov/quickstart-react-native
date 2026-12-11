@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="352" viewBox="0 0 900 352" role="img">
+<title>Set up Approov</title>
+<desc>Inside the Shapes app: package.json adds the Approov package, Podfile adds the Approov iOS SDK and App.js starts Approov. In the terminal: approov api -add tells Approov about the API and approov appsigncert -add registers your app. The Approov cloud then knows your API and your app.</desc>
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#F1EFE9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#3CCB8F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FF6B61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#6E9BFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a-line_strong" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#6E6E78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="1" y="1" width="898" height="350" rx="16" fill="#1C1C21" stroke="#34343C"/>
+<text x="32" y="44" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="start" fill="#F1EFE9">Set up Approov</text>
+<text x="32" y="68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start" fill="#A3A3AD">Nothing changes for the API yet. You get the app and Approov ready.</text>
+<rect x="32" y="92" width="420" height="228" rx="14" fill="none" stroke="#6E6E78" stroke-dasharray="5 5"/>
+<text x="48" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#A3A3AD">Shapes app</text>
+<rect x="48" y="130" width="388" height="48" rx="10" fill="#26262C" stroke="#34343C"/>
+<text x="68" y="159" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" text-anchor="start" fill="#F1EFE9">package.json</text>
+<text x="420" y="159" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#A3A3AD">adds the package</text>
+<rect x="48" y="190" width="388" height="48" rx="10" fill="#26262C" stroke="#34343C"/>
+<text x="68" y="219" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" text-anchor="start" fill="#F1EFE9">Podfile</text>
+<text x="420" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#A3A3AD">adds the iOS SDK</text>
+<rect x="48" y="250" width="388" height="48" rx="10" fill="#26262C" stroke="#34343C"/>
+<text x="68" y="279" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="400" text-anchor="start" fill="#F1EFE9">App.js</text>
+<text x="420" y="279" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#A3A3AD">starts Approov</text>
+<rect x="480" y="92" width="388" height="132" rx="14" fill="none" stroke="#6E6E78" stroke-dasharray="5 5"/>
+<text x="496" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="start" fill="#A3A3AD">Terminal</text>
+<rect x="496" y="128" width="356" height="38" rx="10" fill="#26262C" stroke="#34343C"/>
+<text x="516" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" text-anchor="start" fill="#F1EFE9">approov api -add</text>
+<text x="838" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#A3A3AD">adds the API</text>
+<rect x="496" y="174" width="356" height="38" rx="10" fill="#26262C" stroke="#34343C"/>
+<text x="516" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" text-anchor="start" fill="#F1EFE9">approov appsigncert -add</text>
+<text x="838" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="end" fill="#A3A3AD">adds your app</text>
+<path d="M674 226 L674 254" fill="none" stroke="#6E9BFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<rect x="480" y="258" width="388" height="62" rx="10" fill="#1E2A4A" stroke="#6E9BFF"/>
+<text x="674.0" y="285.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#C9D8FF">Approov cloud</text>
+<text x="674.0" y="304.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#C9D8FF">now knows your API and your app</text>
+</svg>

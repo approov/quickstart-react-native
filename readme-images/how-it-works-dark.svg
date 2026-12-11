@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="544" viewBox="0 0 900 544" role="img">
+<title>How Approov protects the Shapes API</title>
+<desc>Now the Shapes app and anyone with a copied API key both get a shape. After the tutorial the app proves to the Approov cloud that it is genuine and gets a token, sends it with a signed request, and the API rejects a request with only the copied key.</desc>
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#F1EFE9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#3CCB8F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#FF6B61" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#6E9BFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="a-line_strong" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#6E6E78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<rect x="1" y="1" width="898" height="542" rx="16" fill="#1C1C21" stroke="#34343C"/>
+<text x="32" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#F1EFE9">Now</text>
+<rect x="32" y="66" width="220" height="56" rx="10" fill="#26262C" stroke="#34343C"/>
+<text x="142.0" y="90.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#F1EFE9">Shapes app</text>
+<text x="142.0" y="109.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#A3A3AD">API key built in</text>
+<rect x="32" y="138" width="220" height="56" rx="10" fill="#26262C" stroke="#34343C"/>
+<text x="142.0" y="162.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#F1EFE9">Someone else</text>
+<text x="142.0" y="181.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#A3A3AD">with a copied API key</text>
+<rect x="648" y="100" width="220" height="56" rx="10" fill="#26262C" stroke="#34343C"/>
+<text x="758.0" y="124.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#F1EFE9">Shapes API</text>
+<text x="758.0" y="143.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#A3A3AD">checks the API key</text>
+<path d="M254 94 L644 120" fill="none" stroke="#3CCB8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-ok)"/>
+<path d="M254 166 L644 138" fill="none" stroke="#3CCB8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-ok)"/>
+<text x="758" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#FF6B61">Both get a shape</text>
+<line x1="32" y1="222" x2="868" y2="222" stroke="#34343C"/>
+<text x="32" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="start" fill="#F1EFE9">After this tutorial</text>
+<rect x="330" y="276" width="240" height="60" rx="10" fill="#1E2A4A" stroke="#6E9BFF"/>
+<text x="450.0" y="302.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#C9D8FF">Approov cloud</text>
+<text x="450.0" y="321.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#C9D8FF">checks the app and device</text>
+<rect x="32" y="380" width="220" height="60" rx="10" fill="#26262C" stroke="#34343C"/>
+<text x="142.0" y="406.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#F1EFE9">Shapes app</text>
+<text x="142.0" y="425.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#A3A3AD">with the Approov package</text>
+<rect x="648" y="380" width="220" height="60" rx="10" fill="#26262C" stroke="#34343C"/>
+<text x="758.0" y="406.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#F1EFE9">Shapes API</text>
+<text x="758.0" y="425.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#A3A3AD">checks token and signature</text>
+<rect x="32" y="464" width="220" height="56" rx="10" fill="#26262C" stroke="#34343C"/>
+<text x="142.0" y="488.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" text-anchor="middle" fill="#F1EFE9">Someone else</text>
+<text x="142.0" y="507.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="middle" fill="#A3A3AD">with a copied API key</text>
+<path d="M142 378 L142 306 L326 306" fill="none" stroke="#6E9BFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#a-blue)" marker-end="url(#a-blue)"/>
+<text x="154" y="330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#C9D8FF">proves it's genuine</text>
+<text x="154" y="346" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start" fill="#C9D8FF">and gets a token</text>
+<path d="M254 410 L644 410" fill="none" stroke="#3CCB8F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-ok)"/>
+<text x="449" y="400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#3CCB8F">request + token + signature</text>
+<path d="M254 492 L644 428" fill="none" stroke="#FF6B61" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#a-err)"/>
+<text x="470" y="490" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#FF6B61">no valid token: rejected</text>
+<text x="758" y="466" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle" fill="#3CCB8F">Only your app gets a shape</text>
+</svg>

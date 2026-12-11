@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="64" viewBox="0 0 680 64" role="img">
+<title>Step 3 of 9, Set up Approov</title>
+<desc>Changes: Terminal.</desc>
+<rect x="2" y="6" width="52" height="52" rx="14" fill="#F1EFE9"/>
+<text x="28" y="41" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#111114">3</text>
+<text x="70" y="24" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F1EFE9">Set up Approov<tspan dx="10" font-weight="400" fill="#A3A3AD">Step 3 of 9</tspan></text>
+<rect x="422" y="15" width="22" height="8" rx="4" fill="#F1EFE9"/>
+<rect x="456" y="15" width="22" height="8" rx="4" fill="#F1EFE9"/>
+<rect x="482" y="15" width="22" height="8" rx="4" fill="#6E9BFF"/>
+<rect x="508" y="15" width="22" height="8" rx="4" fill="#2E2E35"/>
+<rect x="534" y="15" width="22" height="8" rx="4" fill="#2E2E35"/>
+<rect x="560" y="15" width="22" height="8" rx="4" fill="#2E2E35"/>
+<rect x="594" y="15" width="22" height="8" rx="4" fill="#2E2E35"/>
+<rect x="620" y="15" width="22" height="8" rx="4" fill="#2E2E35"/>
+<rect x="654" y="15" width="22" height="8" rx="4" fill="#2E2E35"/>
+<rect x="70" y="34" width="95.2" height="24" rx="12" fill="#2E2E35"/>
+<path d="M81 42 L85 46 L81 50" fill="none" stroke="#A3A3AD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><line x1="87" y1="50.5" x2="93" y2="50.5" stroke="#A3A3AD" stroke-width="1.6" stroke-linecap="round"/>
+<text x="100" y="50.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#F1EFE9">Terminal</text>
+</svg>

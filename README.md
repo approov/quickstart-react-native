@@ -341,7 +341,7 @@ The card under the shape says what went wrong. Tap the copy button to copy the r
 
 | The card shows | Check |
 |---|---|
-| `token_missing` | Step 6 is done, and `approov api -list` shows `shapes.approov.io` (step 3). |
+| `token_missing` | Step 5 is done with your config string, you rebuilt the app in step 6, and `approov api -list` shows `shapes.approov.io` (step 3). |
 | `token_signature_invalid` | The device failed Approov's checks. Check step 4 (Android) or the `forcepass` command in step 6 (iOS simulator), and wait 30 seconds after it. |
 | `signature_missing` | Check the `STEP 8` line, and that you reloaded the app after you changed it. |
 | `api_key_invalid` | In step 9, check the `secstrings` command and the `STEP 9` line. |

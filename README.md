@@ -345,7 +345,7 @@ The card under the shape says what went wrong. Tap the copy button to copy the r
 | `token_signature_invalid` | The device failed Approov's checks. Check step 4 (Android) or the `forcepass` command in step 6 (iOS simulator), and wait 30 seconds after it. |
 | `signature_missing` | Check the `STEP 8` line, and that you reloaded the app after you changed it. |
 | `api_key_invalid` | In step 9, check the `secstrings` command and the `STEP 9` line. |
-| No response, `Network request failed` (`Network Error` with axios) | Approov stopped the request, or a proxy such as Charles or mitmproxy is intercepting traffic. React Native reports both as a network failure. Turn any proxy off, then check the debug log below. |
+| No response, `Network request failed` (`Network Error` with axios) | Approov stopped the request, or a proxy such as Charles or mitmproxy is intercepting traffic. React Native reports both as a network failure. Turn any proxy off, then check the debug log below. If the debug log shows an `arc` value, send it to support, or [decode it](https://docs.approov.io/app-integration/frontend/attestation/#decoding-an-attestation-response-code). |
 
 <details>
 <summary>Still stuck</summary>

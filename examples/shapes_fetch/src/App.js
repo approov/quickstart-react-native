@@ -23,7 +23,7 @@ import React from 'react';
 
 import ShapesScreen from './shapes/ShapesScreen';
 
-// UNCOMMENT IF USING APPROOV
+// *** STEP 5: UNCOMMENT THE LINE BELOW TO ADD APPROOV ***
 //import { ApproovProvider, ApproovService } from '@approov/approov-service-react-native';
 
 // API configuration parameters
@@ -31,30 +31,21 @@ const api = {
   // the hello endpoint always works
   helloUrl: 'https://shapes.approov.io/hello',
 
-  // COMMENT OUT IF USING APPROOV API PROTECTION
+  // STEP 7: change v1 to v3. STEP 8: change v3 to v5. STEP 9: change back to v1.
   shapesUrl: 'https://shapes.approov.io/v1/shapes',
 
-  // UNCOMMENT IF USING APPROOV API PROTECTION
-  //shapesUrl: 'https://shapes.approov.io/v3/shapes',
-
-  // UNCOMMENT IF USING APPROOV MESSAGE SIGNING
-  //shapesUrl: 'https://shapes.approov.io/v5/shapes',
-
-  // COMMENT OUT IF USING APPROOV SECRETS PROTECTION
+  // STEP 9: replace the API key with shapes_api_key_placeholder
   key: 'yXClypapWNHIifHUWmBIyPFAm',
-
-  // UNCOMMENT IF USING APPROOV SECRETS PROTECTION
-  //key: 'shapes_api_key_placeholder',
 };
 
-// UNCOMMENT IF USING APPROOV
-// runs after each successful Approov initialization, which resets these settings
+// *** STEP 5: UNCOMMENT THE FUNCTION BELOW ***
+// It runs after each successful Approov initialization, which resets these settings.
 /*const approovSetup = () => {
-  // UNCOMMENT IF USING APPROOV SECRETS PROTECTION
-  //ApproovService.addSubstitutionHeader('Api-Key', '');
-
-  // UNCOMMENT IF USING APPROOV MESSAGE SIGNING
+  // *** STEP 8: UNCOMMENT THE LINE BELOW TO SIGN EACH REQUEST ***
   //ApproovService.setServiceMutatorType(ApproovService.MutatorPreset.PROCEED_IF_UNAVAILABLE);
+
+  // *** STEP 9: UNCOMMENT THE LINE BELOW TO PROTECT THE API KEY ***
+  //ApproovService.addSubstitutionHeader('Api-Key', '');
 };*/
 
 // the quickstart sends this header on every request, so the Shapes API can
@@ -89,10 +80,10 @@ const App = () => {
     />
   );
 
-  // COMMENT IF USING APPROOV
+  // *** STEP 5: COMMENT OUT THE LINE BELOW ***
   return mainView;
 
-  // UNCOMMENT IF USING APPROOV
+  // *** STEP 5: UNCOMMENT THE LINES BELOW AND ADD YOUR CONFIG STRING ***
   /*return (
     <ApproovProvider config="<enter-your-config-string-here>" onInitialized={approovSetup}>
       {mainView}
